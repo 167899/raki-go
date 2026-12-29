@@ -38,16 +38,6 @@ export class DemoShop {
 
   async myOrders() { return this.#read('orders', []).map(o => new Order(o)) }
 
-  /** Лише в демо: крок, який насправді робить менеджер у Telegram. */
-  async managerStep(id) {
-    this.#write('orders', this.#read('orders', []).map(o => {
-      if (o.id !== id) return o
-      const order = new Order(o)
-      order.advanceByManager()
-      return { key: o.key, ...order.toJSON() }
-    }))
-  }
-
   get customer() { return this.#read('customer', null) }
   async confirmLogin(customer) { this.#write('customer', customer); return customer }
   async logout() { this.#storage.removeItem('rakigo.customer') }

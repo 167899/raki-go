@@ -1,4 +1,4 @@
-/** Шлях замовлення. Рухає його лише менеджер. */
+/** Шлях замовлення. Крок приходить від магазину: рухає його лише менеджер. */
 const LABELS = {
   confirm: 'Менеджер перевіряє замовлення',
   pay: 'Підтверджено, очікуємо оплату',
@@ -19,6 +19,5 @@ export class Order {
   get step() { return this.#step }
   get label() { return LABELS[this.#step] }
   get isDone() { return this.#step === 'done' }
-  advanceByManager() { if (!this.isDone) this.#step = this.path[this.path.indexOf(this.#step) + 1] }
   toJSON() { return { ...this, step: this.#step } }
 }

@@ -1,4 +1,3 @@
-import { socialLinks } from './brands.js'
 import { photoOf } from '../data/photos.js'
 import { CATEGORIES } from '../data/categories.js'
 import { REVIEWS } from '../data/reviews.js'
@@ -6,8 +5,6 @@ import { SHOP } from '../data/shop.js'
 import { carouselButtons } from './carousel.js'
 import { promoStrip } from './promos-view.js'
 import { money, esc, icon } from './format.js'
-
-const HOURS = 'щодня з 10:00 до 21:00'
 
 export function menuView(catalog, favorites, promos) {
   return `
@@ -33,7 +30,7 @@ export function menuView(catalog, favorites, promos) {
       <p>Доставляємо по всій Одесі та Україні: містом кур’єром, в інші міста Новою поштою.</p>
       <p>Кожне замовлення варимо окремо, за тим рецептом, який ви обрали. Не знаєте, який розмір узяти і скільки кілограмів треба на компанію? Подзвоніть, підкажемо.</p></div>
     <figure data-clip><video src="assets/video/cooking.mp4" poster="assets/img/cooking.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Раки варяться у великій каструлі"></video><button type="button"></button></figure></section>
-  <section class="wrap reviews" id="reviews" data-carousel><header><h2>Відгуки</h2>${REVIEWS.some(r => r.sample) ? '<small class="sample">Приклади відгуків</small>' : ''}${carouselButtons('відгуки')}</header>
+  <section class="wrap reviews" id="reviews" data-carousel><header><h2>Відгуки</h2>${carouselButtons('відгуки')}</header>
     <ul class="track" tabindex="0" aria-label="Відгуки, список прокручується">${REVIEWS.map(review).join('')}</ul></section>`
 }
 
@@ -60,9 +57,3 @@ export function card(catalog, v, favorites, fill = false) {
     <p>${from}${money(catalog.fromPrice(v.product))} / кг</p>
     <button class="btn line" type="button" data-product="${v.product}">У кошик</button></article>`
 }
-
-export const footerView = () => `<img src="assets/img/logo.webp" width="110" height="110" loading="lazy" alt="">
-  <p>Приймаємо замовлення<br>${HOURS}</p>
-  <p><a href="tel:${SHOP.phone}">${SHOP.phoneText}</a></p>
-  ${socialLinks(SHOP.social)}
-  <p class="demo">Це демо магазину. Замовлення зберігаються лише у вашому браузері й нікуди не надсилаються.</p>`

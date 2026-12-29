@@ -6,6 +6,7 @@ import { SHOP } from '../demo/src/data/shop.js'
 import { Catalog } from '../demo/src/domain/catalog.js'
 import { Cart } from '../demo/src/domain/cart.js'
 import { checkForm, normalizePhone, orderTotal, timeSlots } from '../demo/src/domain/checkout.js'
+import { Order } from '../demo/src/domain/order.js'
 import { activePromos } from '../demo/src/domain/promos.js'
 import { DemoShop } from '../demo/src/adapters/demo-shop.js'
 
@@ -49,7 +50,7 @@ test('повтор запиту не створює друге замовлен�
   const first = await shop.placeOrder(request); const again = await shop.placeOrder(request)
   assert.equal(first.id, again.id); assert.equal((await shop.myOrders()).length, 1)
   assert.equal(first.step, 'confirm'); assert.deepEqual(first.path, ['confirm', 'pay', 'cook', 'deliver', 'done'])
-  await shop.managerStep(first.id); assert.equal((await shop.myOrders())[0].step, 'pay')
+  assert.equal(new Order({ ...first.toJSON(), step: 'pay' }).label, 'Підтверджено, очікуємо оплату')
   await assert.rejects(shop.placeOrder({ ...request, key: 'k2', expectedKop: 1 }), /Ціни змінилися/)
 })
 

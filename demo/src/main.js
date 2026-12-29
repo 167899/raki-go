@@ -6,7 +6,10 @@ import { Catalog } from './domain/catalog.js'
 import { Cart } from './domain/cart.js'
 import { activePromos } from './domain/promos.js'
 import { DemoShop } from './adapters/demo-shop.js'
-import { menuView, footerView } from './ui/menu-view.js'
+import { LEGAL } from './data/legal.js'
+import { menuView } from './ui/menu-view.js'
+import { footerView, phoneLink } from './ui/footer-view.js'
+import { legalView } from './ui/legal-view.js'
 import { ProductDialog } from './ui/product-dialog.js'
 import { CartDrawer } from './ui/cart-drawer.js'
 import { mountCheckout } from './ui/checkout-view.js'
@@ -81,6 +84,7 @@ async function route() {
   }
   const orders = await shop.myOrders()
   if (page === 'promos') view.innerHTML = promosPage(promos)
+  else if (Object.hasOwn(LEGAL, page)) view.innerHTML = legalView(LEGAL[page])
   else if (page === 'checkout') mountCheckout(view, { cart, shop, onPlaced: placed })
   else if (page === 'order' && orders.some(o => o.id === +id)) view.innerHTML = orderView(orders.find(o => o.id === +id), justPlaced === +id)
   else mountAccount(view, { catalog, shop, orders, onLogin: route })
@@ -104,13 +108,12 @@ async function repeat(id) {
 document.addEventListener('click', async e => {
   const button = e.target.closest('button')
   if (!button) return
-  const { product: productId, like, manager, repeat: orderId } = button.dataset
+  const { product: productId, like, repeat: orderId } = button.dataset
   if (productId) openProduct(button)
   else if (like) {
     shop.toggleFavorite(like)
     document.querySelectorAll(`[data-like="${like}"]`).forEach(b => b.setAttribute('aria-pressed', shop.favorites.includes(like)))
-  } else if (manager) { await shop.managerStep(+manager); route() }
-  else if (orderId) repeat(+orderId)
+  } else if (orderId) repeat(+orderId)
   else if ('logout' in button.dataset) { await shop.logout(); route() }
   else if (button.id === 'open-cart') drawer.open()
 })
@@ -120,7 +123,7 @@ document.querySelector('.skip').addEventListener('click', e => { e.preventDefaul
 mountCategoryNav($('nav'), CATEGORIES)
 mountToTop($('to-top'), () => view.focus({ preventScroll: true }))
 $('tel').href = `tel:${SHOP.phone}`
-$('tel').textContent = SHOP.phoneText
-$('footer').innerHTML = footerView()
+$('tel').innerHTML = phoneLink()
+$('footer').innerHTML = footerView(kyivNow().today.slice(0, 4))
 cartChanged()
 route()

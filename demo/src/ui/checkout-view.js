@@ -39,7 +39,7 @@ export function mountCheckout(root, { cart, shop, onPlaced }) {
       <label class="field">Коментар до замовлення<textarea name="note" rows="3" maxlength="500" placeholder="Побажання до приготування"></textarea></label></fieldset></div>
     <aside><h2>Ваше замовлення</h2><ul>${cart.lines.map(l => `<li><span>${esc(l.variant.title)}<small>${esc([l.variant.option, weight(l.grams)].filter(Boolean).join(', '))}</small></span><strong>${money(l.totalKop)}</strong></li>`).join('')}</ul>
       <div data-extra></div><p class="row total"><span>Разом до сплати</span><strong data-total></strong></p><p class="fee" data-fee></p>
-      <p class="err" role="alert" data-error></p><button class="btn big">Підтвердити замовлення</button><p class="fee">Демо: замовлення нікуди не надсилається.</p></aside></form></section>`
+      <p class="err" role="alert" data-error></p><button class="btn big">Підтвердити замовлення</button><p class="fee">Підтверджуючи, ви приймаєте <a href="#/oferta">публічну оферту</a> та <a href="#/privacy">політику конфіденційності</a>.</p></aside></form></section>`
 
   const form = root.querySelector('form')
   const read = () => ({ ...Object.fromEntries(new FormData(form)), other: form.elements.other.checked, callMe: form.elements.callMe.checked })
