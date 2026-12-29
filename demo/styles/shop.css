@@ -224,6 +224,7 @@ input::placeholder,textarea::placeholder{color:#a39d96;opacity:1}
 .tabs input:focus-visible+span{outline:3px solid var(--orange);outline-offset:3px}
 .checkout aside{position:sticky;top:calc(var(--head) + 24px);background:var(--card);border-radius:14px;padding:26px}
 .checkout aside h2{font-size:24px;margin-bottom:14px}
+.checkout :is(legend,h2){display:flex;align-items:center;gap:10px}.checkout :is(legend,h2) .ico{width:26px;height:26px;color:var(--orange);stroke-width:1.8}
 .checkout li,.bought li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .checkout li small,.bought small{display:block;color:var(--soft);font-size:15px}
 .checkout strong,.bought strong{white-space:nowrap}
