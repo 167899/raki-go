@@ -9,7 +9,7 @@ export function mountScrollCue(box, below) {
   const cue = document.createElement('div')
   cue.className = 'cue'
   cue.setAttribute('aria-hidden', 'true')
-  cue.innerHTML = `${icon('up')}<i></i><i></i>`
+  cue.innerHTML = `${icon('up')}<i></i>`
   below.prepend(cue)
   const sync = () => cue.classList.toggle('on', box.scrollHeight - box.clientHeight - box.scrollTop > 8)
   box.addEventListener('scroll', sync, { passive: true })
