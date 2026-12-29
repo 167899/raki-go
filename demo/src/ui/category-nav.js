@@ -1,0 +1,36 @@
+import { esc, icon } from './format.js'
+
+/**
+ * Меню в шапці. Категорії, що не вміщаються, переходять у список «Ще»; «Акції» завжди видно в кінці.
+ * На телефоні рядок просто гортається пальцем, тому там нічого не ховаємо.
+ */
+export function mountCategoryNav(nav, categories) {
+  nav.innerHTML = `<div class="cats">${categories.map(c => `<a href="#${c.id}">${esc(c.nav)}</a>`).join('')}</div>
+    <div class="more" hidden><button type="button" aria-expanded="false" aria-controls="more-list">Ще ${icon('down')}</button><div id="more-list" hidden></div></div>
+    <a href="#/promos">Акції</a>`
+  const cats = nav.querySelector('.cats')
+  const more = nav.querySelector('.more')
+  const list = more.querySelector('div')
+  const button = more.querySelector('button')
+  const phone = matchMedia('(max-width: 860px)')
+
+  function toggle(open) {
+    list.hidden = !open
+    button.setAttribute('aria-expanded', open)
+  }
+  function fit() {
+    toggle(false)
+    cats.append(...list.children)
+    more.hidden = true
+    if (phone.matches || nav.scrollWidth <= nav.clientWidth) return
+    more.hidden = false
+    while (nav.scrollWidth > nav.clientWidth && cats.children.length > 1) list.prepend(cats.lastElementChild)
+  }
+
+  button.addEventListener('click', () => toggle(list.hidden))
+  list.addEventListener('click', () => toggle(false))
+  document.addEventListener('click', e => { if (!more.contains(e.target)) toggle(false) })
+  more.addEventListener('keydown', e => { if (e.key === 'Escape') { toggle(false); button.focus() } })
+  new ResizeObserver(fit).observe(nav)
+  document.fonts.ready.then(fit)
+}
