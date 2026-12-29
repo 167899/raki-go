@@ -1,5 +1,6 @@
 import { MAX_GRAMS } from '../domain/cart.js'
 import { photoOf } from '../data/photos.js'
+import { mountScrollCue } from './scroll-cue.js'
 import { money, weight, esc, icon } from './format.js'
 
 /** Панель товару: варіант, вага, сума. */
@@ -29,10 +30,8 @@ export class ProductDialog {
       <button class="btn" type="button" data-add>Додати · <span></span></button></div>`
     this.#refresh()
     this.#dialog.showModal()
-    const body = this.#dialog.querySelector('.body')
-    body.addEventListener('scroll', () => this.#hint(body), { passive: true })
-    this.#center('instant')
-    this.#hint(body)
+    if (variantId) this.#center('instant')
+    mountScrollCue(this.#dialog.querySelector('.body'), this.#dialog.querySelector('.buy'))
   }
 
   /** Ставить обраний варіант посередині списку, щоб було видно сусідні, зокрема нижні. */
@@ -43,9 +42,6 @@ export class ProductDialog {
     const [list, row] = [body, chosen].map(el => el.getBoundingClientRect())
     body.scrollTo({ top: body.scrollTop + row.top - list.top - (list.height - row.height) / 2, behavior })
   }
-
-  /** Знизу є ще варіанти: край списку тане. */
-  #hint(body) { body.classList.toggle('more-below', body.scrollHeight - body.clientHeight - body.scrollTop > 8) }
 
   #choose(id) { this.#variant = this.#catalog.find(id); this.#refresh(); this.#center('auto') }
 
