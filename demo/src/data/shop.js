@@ -9,6 +9,7 @@ export const SHOP = {
     { id: 'telegram', title: 'Telegram', url: 'https://t.me/+380777003077' },
     { id: 'viber', title: 'Viber', url: 'viber://chat?number=%2B380777003077' }
   ],
+  freeDeliveryKop: 600000,
   opensMin: 10 * 60,
   closesMin: 21 * 60
 }

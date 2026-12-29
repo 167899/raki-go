@@ -10,8 +10,8 @@ const LABELS = {
 export class Order {
   #step
 
-  constructor({ id, createdAt, lines, discountKop, totalKop, method, when, step = 'confirm' }) {
-    Object.assign(this, { id, createdAt, lines, discountKop, totalKop, method, when })
+  constructor({ id, createdAt, lines, discountKop, totalKop, method, when, freeDelivery = false, step = 'confirm' }) {
+    Object.assign(this, { id, createdAt, lines, discountKop, totalKop, method, when, freeDelivery })
     this.#step = step
   }
 

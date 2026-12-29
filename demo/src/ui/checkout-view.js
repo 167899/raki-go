@@ -1,5 +1,5 @@
 import { SHOP } from '../data/shop.js'
-import { METHODS, checkForm, discountOf, orderTotal, timeSlots } from '../domain/checkout.js'
+import { METHODS, checkForm, discountOf, leftToFreeDelivery, orderTotal, timeSlots } from '../domain/checkout.js'
 import { kyivNow } from './kyiv-time.js'
 import { money, weight, esc } from './format.js'
 
@@ -23,7 +23,8 @@ export function mountCheckout(root, { cart, shop, onPlaced }) {
     return
   }
   const key = crypto.randomUUID()
-  const { customer, promo } = shop
+  const { customer } = shop
+  const freeDelivery = leftToFreeDelivery(SHOP, cart.totalKop) === 0
   root.innerHTML = `<section class="page"><h1>Оформлення замовлення</h1><form class="checkout" novalidate><div>
     <fieldset><legend>Ваші контакти</legend><div class="pair">${field('name', 'Ім’я', `autocomplete="name" maxlength="90" value="${esc(customer?.name)}"`)}${field('phone', 'Телефон', `${PHONE} autocomplete="tel" value="${esc(customer?.phone)}"`)}</div></fieldset>
     <fieldset><legend>Доставка</legend><div class="tabs">${Object.entries(METHODS).map(([id, m]) => pick('method', id, m.name, id === 'city')).join('')}</div>
@@ -44,7 +45,7 @@ export function mountCheckout(root, { cart, shop, onPlaced }) {
   const form = root.querySelector('form')
   const read = () => ({ ...Object.fromEntries(new FormData(form)), other: form.elements.other.checked, callMe: form.elements.callMe.checked })
   const show = (selector, visible) => root.querySelectorAll(selector).forEach(el => { el.hidden = !visible })
-  const total = () => orderTotal(cart.totalKop, form.elements.method.value, promo.percent)
+  const total = () => orderTotal(cart.totalKop, form.elements.method.value, shop.promo.percent)
 
   function fillSlots() {
     const { today, minutes } = kyivNow()
@@ -58,11 +59,13 @@ export function mountCheckout(root, { cart, shop, onPlaced }) {
     show('[data-later]', speed === 'later')
     root.querySelector('[data-payname]').textContent = METHODS[method].payment
     const rows = []
+    const { promo } = shop
     if (promo.percent) rows.push([`Промокод ${esc(promo.code)}`, '−' + money(discountOf(cart.totalKop, promo.percent))])
     if (METHODS[method].packagingKop) rows.push(['Термопакування', money(METHODS[method].packagingKop)])
+    if (freeDelivery) rows.push(['Доставка', 'безкоштовно'])
     root.querySelector('[data-extra]').innerHTML = rows.map(([a, b]) => `<p class="row"><span>${a}</span><strong>${b}</strong></p>`).join('')
     root.querySelector('[data-total]').textContent = money(total())
-    root.querySelector('[data-fee]').textContent = { city: 'Доставка не входить у суму: кур’єру платите при отриманні за тарифом оператора.', post: 'Доставка не входить у суму: оплата при отриманні за тарифами Нової пошти.' }[method]
+    root.querySelector('[data-fee]').textContent = freeDelivery ? '' : { city: 'Доставка не входить у суму: кур’єру платите при отриманні за тарифом оператора.', post: 'Доставка не входить у суму: оплата при отриманні за тарифами Нової пошти.' }[method]
   }
 
   function showErrors(errors) {
@@ -90,7 +93,7 @@ export function mountCheckout(root, { cart, shop, onPlaced }) {
     const button = form.querySelector('aside .btn')
     button.disabled = true
     try { onPlaced(await shop.placeOrder({ key, cart, form: data, expectedKop: total() })) }
-    catch (error) { alert.textContent = error.message; button.disabled = false }
+    catch (error) { alert.textContent = error.message; button.disabled = false; sync() }
   })
   fillSlots()
   sync()

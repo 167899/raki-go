@@ -12,7 +12,7 @@ export function orderView(order, isNew) {
     <ol class="path">${order.path.map((s, i) => `<li class="${i < now || order.isDone ? 'past' : i === now ? 'now' : ''}" ${i === now ? 'aria-current="step"' : ''}>${i < now || order.isDone ? icon('check') : ''}${STEP_NAMES[s]}</li>`).join('')}</ol>
     ${order.step === 'pay' ? '<p>Реквізити для оплати надішле менеджер.</p>' : ''}
     <ul class="bought">${order.lines.map(l => `<li><span>${esc(l.title)}<small>${esc([l.option, weight(l.grams)].filter(Boolean).join(', '))}</small></span><strong>${money(l.totalKop)}</strong></li>`).join('')}</ul>
-    <div class="extra">${order.discountKop ? `<p class="row"><span>Промокод</span><strong>−${money(order.discountKop)}</strong></p>` : ''}${METHODS[order.method].packagingKop ? `<p class="row"><span>Термопакування</span><strong>${money(METHODS[order.method].packagingKop)}</strong></p>` : ''}</div>
+    <div class="extra">${order.discountKop ? `<p class="row"><span>Промокод</span><strong>−${money(order.discountKop)}</strong></p>` : ''}${METHODS[order.method].packagingKop ? `<p class="row"><span>Термопакування</span><strong>${money(METHODS[order.method].packagingKop)}</strong></p>` : ''}${order.freeDelivery ? '<p class="row"><span>Доставка</span><strong>безкоштовно</strong></p>' : ''}</div>
     <p class="row total"><span>Разом</span><strong>${money(order.totalKop)}</strong></p>
     <p>${METHODS[order.method].name}, ${order.when ? `${order.when.day.split('-').reverse().join('.')} о ${order.when.slot}` : 'якнайшвидше'}. Оплата за реквізитами.</p>
     <div class="actions"><a class="btn" href="#boiled">До меню</a><a class="btn line" href="#/account">Мої замовлення</a></div></section>`

@@ -2,10 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as menu from '../demo/src/data/menu.js'
 import { CATEGORIES } from '../demo/src/data/categories.js'
+import { PROMOS, PROMO_CODES } from '../demo/src/data/promos.js'
 import { SHOP } from '../demo/src/data/shop.js'
 import { Catalog } from '../demo/src/domain/catalog.js'
 import { Cart } from '../demo/src/domain/cart.js'
-import { checkForm, normalizePhone, orderTotal, timeSlots } from '../demo/src/domain/checkout.js'
+import { checkForm, leftToFreeDelivery, normalizePhone, orderTotal, timeSlots } from '../demo/src/domain/checkout.js'
 import { Order } from '../demo/src/domain/order.js'
 import { activePromos } from '../demo/src/domain/promos.js'
 import { DemoShop } from '../demo/src/adapters/demo-shop.js'
@@ -72,4 +73,28 @@ test('акція зникає після останнього дня', () => {
 
 test('у кожної категорії меню є товари', () => {
   for (const { id } of CATEGORIES) assert.ok(catalog.products(id).length, id)
+})
+
+test('промокод −3 % лише на перше замовлення за цим номером', async () => {
+  const shop = new DemoShop(memory(), PROMO_CODES); const cart = new Cart(catalog); cart.add('classic:xs', 1000)
+  await shop.applyPromo('pershe3')
+  const first = await shop.placeOrder({ key: 'a', cart, form, expectedKop: 145500 })
+  assert.equal(first.discountKop, 4500); assert.equal(shop.promo.percent, 0)
+  await shop.applyPromo('PERSHE3')
+  await assert.rejects(shop.placeOrder({ key: 'b', cart, form: { ...form, phone: '+380 67 123 45 67' }, expectedKop: 145500 }), /лише на перше/)
+  assert.equal((await shop.placeOrder({ key: 'b', cart, form, expectedKop: 150000 })).totalKop, 150000)
+  await shop.applyPromo('PERSHE3')
+  assert.equal((await shop.placeOrder({ key: 'c', cart, form: { ...form, phone: '0501112233' }, expectedKop: 145500 })).totalKop, 145500)
+})
+
+test('безкоштовна доставка рівно від 6000 ₴ товарів, і знижка її не забирає', async () => {
+  assert.equal(leftToFreeDelivery(SHOP, 599900), 100); assert.equal(leftToFreeDelivery(SHOP, 600000), 0)
+  const shop = new DemoShop(memory(), PROMO_CODES); const cart = new Cart(catalog); cart.add('classic:xs', 4000)
+  await shop.applyPromo('PERSHE3')
+  const order = await shop.placeOrder({ key: 'a', cart, form, expectedKop: 582000 }); assert.equal(order.freeDelivery, true)
+})
+
+test('картки акцій збігаються з правилами', () => {
+  for (const { code } of PROMOS) if (code) assert.ok(PROMO_CODES.some(c => c.code === code), code)
+  assert.ok(PROMOS.some(p => p.title.replace(/\s/g, '').includes(`від${SHOP.freeDeliveryKop / 100}₴`)))
 })

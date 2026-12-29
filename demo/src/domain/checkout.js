@@ -16,6 +16,9 @@ export function normalizePhone(text) {
 export const discountOf = (goodsKop, percent) => Math.round(goodsKop * percent / 100)
 export const orderTotal = (goodsKop, method, percent = 0) => goodsKop - discountOf(goodsKop, percent) + METHODS[method].packagingKop
 
+/** Скільки товарів ще додати до безкоштовної доставки; 0 — вже безкоштовна. Рахуємо за сумою товарів до знижки. */
+export const leftToFreeDelivery = ({ freeDeliveryKop }, goodsKop) => Math.max(0, freeDeliveryKop - goodsKop)
+
 /** Вільний час на день: не раніше ніж за 1 год 30 хв. nowMin — null для майбутніх днів. */
 export function timeSlots({ opensMin, closesMin }, nowMin = null) {
   const slots = []

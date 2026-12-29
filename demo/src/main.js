@@ -1,6 +1,6 @@
 import { SIZES, RECIPES, SEAFOOD, FISH } from './data/menu.js'
 import { CATEGORIES } from './data/categories.js'
-import { PROMOS } from './data/promos.js'
+import { PROMOS, PROMO_CODES } from './data/promos.js'
 import { SHOP } from './data/shop.js'
 import { Catalog } from './domain/catalog.js'
 import { Cart } from './domain/cart.js'
@@ -24,7 +24,7 @@ import { weight } from './ui/format.js'
 
 const $ = id => document.getElementById(id)
 const view = $('view')
-const shop = new DemoShop(localStorage)
+const shop = new DemoShop(localStorage, PROMO_CODES)
 const catalog = new Catalog({ sizes: SIZES, recipes: RECIPES, seafood: SEAFOOD, fish: FISH })
 const cart = new Cart(catalog, shop.loadCart())
 const drawer = new CartDrawer($('cart'), cart, shop, cartChanged)
@@ -108,8 +108,9 @@ async function repeat(id) {
 document.addEventListener('click', async e => {
   const button = e.target.closest('button')
   if (!button) return
-  const { product: productId, like, repeat: orderId } = button.dataset
+  const { product: productId, like, code, repeat: orderId } = button.dataset
   if (productId) openProduct(button)
+  else if (code) { await shop.applyPromo(code); toast(`Промокод ${code} застосовано: знижка вже в кошику`) }
   else if (like) {
     shop.toggleFavorite(like)
     document.querySelectorAll(`[data-like="${like}"]`).forEach(b => b.setAttribute('aria-pressed', shop.favorites.includes(like)))

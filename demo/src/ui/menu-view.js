@@ -20,6 +20,7 @@ export function menuView(catalog, favorites, promos) {
   ${CATEGORIES.map((c, i) => section(catalog, c, favorites, i === 0)).join('')}
   <section class="how" id="delivery"><img src="assets/img/bucket.webp" width="1012" height="920" loading="lazy" alt="Раки у вершковому соусі у відерці">
     <div><h2>Доставка й оплата</h2>
+      <p class="gift">Від ${money(SHOP.freeDeliveryKop)} доставка безкоштовна</p>
       <dl><div>${icon('courier')}<dt>Доставка по місту</dt><dd>Кур’єру платите при отриманні за тарифом оператора.</dd></div>
       <div>${icon('parcel')}<dt>Нова пошта</dt><dd>Відділення або поштомат. Термопакування 50 ₴, доставка за тарифами пошти.</dd></div>
       <div>${icon('card')}<dt>Оплата</dt><dd>Менеджер підтверджує замовлення і надсилає реквізити.</dd></div></dl>

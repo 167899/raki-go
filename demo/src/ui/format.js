@@ -1,5 +1,6 @@
 const number = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 2 })
-export const money = kop => `${number.format(kop / 100)}\u00a0₴`
+const cents = new Intl.NumberFormat('uk-UA', { minimumFractionDigits: 2 })
+export const money = kop => `${(kop % 100 ? cents : number).format(kop / 100)}\u00a0₴`
 export const weight = grams => grams < 1000 ? `${grams}\u00a0г` : `${number.format(grams / 1000)}\u00a0кг`
 export const esc = text => String(text ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
 export const icon = name => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[name]}"/></svg>`
