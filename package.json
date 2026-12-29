@@ -1,1 +1,1 @@
-{ "name": "raki-go-demo", "private": true, "type": "module", "scripts": { "start": "python3 -m http.server 4190 -d demo", "test": "node --test" } }
+{ "name": "raki-go-demo", "private": true, "type": "module", "scripts": { "start": "python3 tools/serve.py", "test": "node --test" } }
