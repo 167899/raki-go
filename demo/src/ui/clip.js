@@ -1,18 +1,13 @@
-import { icon } from './format.js'
-
-/** Відео без звуку: грає, поки його видно. Кнопка зупиняє; за «зменшення руху» саме не вмикається. */
+/** Відео без звуку грає саме, щойно його видно. Якщо телефон заборонив автозапуск, пробуємо ще раз після дотику. */
 export function startClip(figure) {
   const video = figure.querySelector('video')
-  const button = figure.querySelector('button')
-  let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches
+  let visible = false
+  const play = () => { if (visible && video.isConnected && video.paused) video.play().catch(() => {}) }
 
-  function sync() {
-    button.innerHTML = icon(video.paused ? 'play' : 'pause')
-    button.setAttribute('aria-label', video.paused ? 'Увімкнути відео' : 'Зупинити відео')
-  }
-  const play = () => video.play().catch(() => {})
-  button.addEventListener('click', () => { wanted = video.paused; wanted ? play() : video.pause() })
-  for (const type of ['play', 'pause']) video.addEventListener(type, sync)
-  new IntersectionObserver(([entry]) => entry.isIntersecting && wanted ? play() : video.pause(), { threshold: .25 }).observe(figure)
-  sync()
+  video.muted = true
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    visible ? play() : video.pause()
+  }).observe(figure)
+  for (const type of ['touchend', 'click', 'visibilitychange']) document.addEventListener(type, play, { passive: true })
 }

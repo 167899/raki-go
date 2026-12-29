@@ -30,7 +30,7 @@ export function menuView(catalog, favorites, promos) {
       <h2><b>6</b> років готуємо раків</h2>
       <p>Доставляємо по всій Одесі та Україні: містом кур’єром, в інші міста Новою поштою.</p>
       <p>Кожне замовлення варимо окремо, за тим рецептом, який ви обрали. Не знаєте, який розмір узяти і скільки кілограмів треба на компанію? Подзвоніть, підкажемо.</p></div>
-    <figure data-clip><video src="assets/video/cooking.mp4" poster="assets/img/cooking.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Раки варяться у великій каструлі"></video><button type="button"></button></figure></section>
+    <figure data-clip><video src="assets/video/cooking.mp4" poster="assets/img/cooking.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Раки варяться у великій каструлі"></video></figure></section>
   <section class="wrap reviews" id="reviews" data-carousel><header><h2>Відгуки</h2>${carouselButtons('відгуки')}</header>
     <ul class="track" tabindex="0" aria-label="Відгуки, список прокручується">${REVIEWS.map(review).join('')}</ul></section>`
 }
