@@ -121,6 +121,8 @@ document.addEventListener('click', async e => {
   else if (button.id === 'open-cart') drawer.open()
 })
 addEventListener('hashchange', async () => { await route(); categoryNav.sync() })
+addEventListener('pointerdown', () => { document.documentElement.dataset.touch = '' }, { capture: true, passive: true })
+addEventListener('keydown', () => { delete document.documentElement.dataset.touch }, true)
 document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); view.focus() })
 
 const categoryNav = mountCategoryNav($('nav'), CATEGORIES)

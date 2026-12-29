@@ -18,6 +18,6 @@ export class DeliveryMeter {
     const state = left ? '' : from < 100 ? ' done just' : ' done'
     return `<div class="meter${state}" style="--from:${from.toFixed(2)}%;--to:${to.toFixed(2)}%">
       <p aria-live="polite">${left ? `Ще <b>${money(left)}</b> до безкоштовної доставки` : `${icon('check')}<b>Доставка безкоштовна</b>`}</p>
-      <div class="rail"><i class="fill"></i></div><div class="ride"><span>${icon('courier')}</span></div></div>`
+      <div class="rail"><i></i></div><div class="ride"><span>${icon('courier')}</span></div></div>`
   }
 }
