@@ -1,3 +1,4 @@
+import { socialLinks } from './brands.js'
 import { photoOf } from '../data/photos.js'
 import { CATEGORIES } from '../data/categories.js'
 import { REVIEWS } from '../data/reviews.js'
@@ -62,5 +63,6 @@ export function card(catalog, v, favorites, fill = false) {
 
 export const footerView = () => `<img src="assets/img/logo.webp" width="110" height="110" loading="lazy" alt="">
   <p>Приймаємо замовлення<br>${HOURS}</p>
-  <p><a href="tel:${SHOP.phone}">${SHOP.phoneText}</a><br><a href="${SHOP.instagram}" rel="noopener" target="_blank">Instagram raki_go</a></p>
+  <p><a href="tel:${SHOP.phone}">${SHOP.phoneText}</a></p>
+  ${socialLinks(SHOP.social)}
   <p class="demo">Це демо магазину. Замовлення зберігаються лише у вашому браузері й нікуди не надсилаються.</p>`

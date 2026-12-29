@@ -113,6 +113,8 @@ ul,ol{list-style:none;padding:0}
 .reviews li p{margin-top:auto}.reviews li b,.reviews li p span{display:block}.reviews li p span{color:var(--soft);font-size:15px}
 footer{display:flex;flex-wrap:wrap;align-items:center;gap:20px 56px;padding:40px var(--pad) 56px;background:var(--deep);border-top:1px solid #242220}
 footer img{mix-blend-mode:lighten}footer a{display:inline-block;padding:4px 0}
+.social{display:flex;gap:12px}.social a{display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;background:var(--card);transition:background .2s,color .2s}.social a:hover{background:var(--orange);color:var(--bg)}
+.social svg{width:22px;height:22px;fill:currentColor}
 .demo{margin-left:auto;max-width:34ch;color:var(--soft);font-size:15px}
 
 dialog{color:inherit;background:var(--card);border:0;padding:0}
