@@ -11,6 +11,7 @@ import { menuView } from './ui/menu-view.js'
 import { footerView, phoneLink } from './ui/footer-view.js'
 import { legalView } from './ui/legal-view.js'
 import { ProductDialog } from './ui/product-dialog.js'
+import { PhotoViewer } from './ui/photo-viewer.js'
 import { CartDrawer } from './ui/cart-drawer.js'
 import { mountCheckout } from './ui/checkout-view.js'
 import { mountAccount, orderView } from './ui/account-view.js'
@@ -28,7 +29,7 @@ const shop = new DemoShop(localStorage, PROMO_CODES)
 const catalog = new Catalog({ sizes: SIZES, recipes: RECIPES, seafood: SEAFOOD, fish: FISH })
 const cart = new Cart(catalog, shop.loadCart())
 const drawer = new CartDrawer($('cart'), cart, shop, cartChanged)
-const product = new ProductDialog($('product'), catalog, (variant, grams) => {
+const product = new ProductDialog($('product'), catalog, new PhotoViewer($('photo')), (variant, grams) => {
   if (addToCart(variant.id, grams)) toast(`${variant.title}, ${weight(grams)}: у кошику`)
 })
 let justPlaced = null
@@ -66,6 +67,7 @@ function openProduct(button) {
 
 async function route() {
   $('cart').close()
+  $('photo').close()
   $('product').close()
   $('toast').classList.remove('on')
   const [, page, id] = location.hash.match(/^#\/(\w+)\/?(\d*)/) ?? []
