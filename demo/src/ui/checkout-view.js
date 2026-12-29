@@ -1,6 +1,7 @@
 import { SHOP } from '../data/shop.js'
 import { METHODS, checkForm, discountOf, leftToFreeDelivery, orderTotal, timeSlots } from '../domain/checkout.js'
 import { kyivNow } from './kyiv-time.js'
+import { mountPageCue } from './scroll-cue.js'
 import { money, weight, esc } from './format.js'
 
 const PHONE = 'type="tel" inputmode="tel" maxlength="22" placeholder="+380 67 123 45 67"'
@@ -97,4 +98,5 @@ export function mountCheckout(root, { cart, shop, onPlaced }) {
   })
   fillSlots()
   sync()
+  mountPageCue(root.querySelector('.page'))
 }
