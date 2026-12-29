@@ -162,6 +162,7 @@ legend{font-weight:700;font-size:20px;padding:0;margin-bottom:12px}
 .err{color:var(--coral);font-size:15px;font-weight:500}
 
 input:not([type=radio],[type=checkbox]),select,textarea{width:100%;min-height:50px;padding:11px 14px;background:#0d0d0d;border:1px solid #6a645e;border-radius:10px;caret-color:var(--orange)}
+select{appearance:none;padding-right:46px;cursor:pointer;text-overflow:ellipsis;background:#0d0d0d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5f3f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/18px}
 input::placeholder,textarea::placeholder{color:#a39d96;opacity:1}
 [aria-invalid=true]{border-color:var(--coral)!important}
 .page{max-width:1180px;min-height:60vh;margin:auto;padding:48px 24px 96px}
@@ -170,7 +171,7 @@ input::placeholder,textarea::placeholder{color:#a39d96;opacity:1}
 .checkout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:start}
 .checkout fieldset{margin-bottom:40px}.checkout fieldset p{color:var(--soft);margin:12px 0}
 .field{display:block;font-weight:500}.field>input,.field>select,.field>textarea{margin-top:6px;font-weight:400}
-.field .err{display:block;margin-top:4px}
+.field .err{display:block;margin-top:4px}.field .err:empty{display:none}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}.pair:has(.err:not(:empty)){align-items:start}
 .pick{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;font-weight:400}
 .pick input{width:22px;height:22px;flex:none;margin:2px 0 0}
