@@ -120,13 +120,13 @@ document.addEventListener('click', async e => {
   else if ('logout' in button.dataset) { await shop.logout(); route() }
   else if (button.id === 'open-cart') drawer.open()
 })
-addEventListener('hashchange', route)
+addEventListener('hashchange', async () => { await route(); categoryNav.sync() })
 document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); view.focus() })
 
-mountCategoryNav($('nav'), CATEGORIES)
+const categoryNav = mountCategoryNav($('nav'), CATEGORIES)
 mountToTop($('to-top'), () => view.focus({ preventScroll: true }))
 $('tel').href = `tel:${SHOP.phone}`
 $('tel').innerHTML = phoneLink()
 $('footer').innerHTML = footerView(kyivNow().today.slice(0, 4))
 cartChanged()
-route()
+route().then(categoryNav.sync)
