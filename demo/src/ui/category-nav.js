@@ -27,6 +27,13 @@ export function mountCategoryNav(nav, categories) {
     while (nav.scrollWidth > nav.clientWidth && cats.children.length > 1) list.prepend(cats.lastElementChild)
   }
 
+  /** На телефоні натиснутий пункт стає посередині рядка, щоб відкрилися сусідні. */
+  function center(link) {
+    const [row, item] = [nav, link].map(el => el.getBoundingClientRect())
+    nav.scrollTo({ left: nav.scrollLeft + item.left - row.left - (row.width - item.width) / 2 })
+  }
+
+  nav.addEventListener('click', e => { const link = e.target.closest('a'); if (link && phone.matches) center(link) })
   button.addEventListener('click', () => toggle(list.hidden))
   list.addEventListener('click', () => toggle(false))
   document.addEventListener('click', e => { if (!more.contains(e.target)) toggle(false) })
