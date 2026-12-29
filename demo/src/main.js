@@ -15,6 +15,7 @@ import { promosPage } from './ui/promos-view.js'
 import { startCarousel } from './ui/carousel.js'
 import { startClip } from './ui/clip.js'
 import { mountCategoryNav } from './ui/category-nav.js'
+import { mountToTop } from './ui/to-top.js'
 import { kyivNow } from './ui/kyiv-time.js'
 import { weight } from './ui/format.js'
 
@@ -117,6 +118,7 @@ addEventListener('hashchange', route)
 document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); view.focus() })
 
 mountCategoryNav($('nav'), CATEGORIES)
+mountToTop($('to-top'), () => view.focus({ preventScroll: true }))
 $('tel').href = `tel:${SHOP.phone}`
 $('tel').textContent = SHOP.phoneText
 $('footer').innerHTML = footerView()
